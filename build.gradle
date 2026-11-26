@@ -1,0 +1,50 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = project.archives_base_name
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	// No Fabric API: the mod only needs Fabric Loader's ClientModInitializer.
+}
+
+def onyxDll = file(project.onyx_dll)
+
+processResources {
+	def version = project.version
+	def dll = onyxDll
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+	// The DLL is packaged at native/onyx.dll, where OnyxFabric extracts it from.
+	from(dll) {
+		into "native"
+		rename { "onyx.dll" }
+	}
+	doFirst {
+		if (!dll.isFile()) {
+			throw new GradleException("onyx.dll not found at ${dll}. Build it in ../onyx26 first, or pass -Ponyx_dll=<path>.")
+		}
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE.md") {
+		into "META-INF"
+	}
+}

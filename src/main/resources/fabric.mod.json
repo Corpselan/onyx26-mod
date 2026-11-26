@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "onyx",
+  "version": "${version}",
+  "name": "Onyx",
+  "description": "Loads the Onyx client (onyx.dll) after Minecraft finishes loading, switching the graphics API from OpenGL to Vulkan if needed. Windows only.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.onyx.fabric.OnyxFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "26.2",
+    "java": ">=25"
+  }
+}
